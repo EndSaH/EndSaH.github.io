@@ -1,0 +1,11 @@
+---
+// 旧博客的网址：/tags/xxx/ 跳到归档页对应的筛选
+import { getSortedPosts } from "@utils/content-utils";
+export async function getStaticPaths() {
+	const posts = await getSortedPosts();
+	const all = new Set<string>(posts.flatMap((p) => p.data.tags));
+	return [...all].filter(Boolean).map((n) => ({ params: { name: n.replace(/ /g, "-") }, props: { n } }));
+}
+const to = `/archive/?tag=${encodeURIComponent(Astro.props.n)}`;
+---
+<!doctype html><title>跳转中</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content={`0;url=${to}`}><a href={to}>前往</a>
