@@ -174,10 +174,12 @@ onMount(() => {
 });
 
 // --- Reactive Statements ---
-$: if (initialized && (keywordDesktop || keywordDesktop === "")) {
+// 两个搜索框共用一份结果：自己为空而另一个有内容时不要触发，否则会把对方正在进行的搜索取消掉
+// （索引加载完成的瞬间两条都会执行，加载前就输入的关键词会因此没有结果）
+$: if (initialized && (keywordDesktop || !keywordMobile)) {
 	search(keywordDesktop, true);
 }
-$: if (initialized && (keywordMobile || keywordMobile === "")) {
+$: if (initialized && (keywordMobile || !keywordDesktop)) {
 	search(keywordMobile, false);
 }
 </script>
